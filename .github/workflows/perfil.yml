@@ -1,6 +1,6 @@
 name: Perfil
 
-# A cada 6 horas: redesenha o mapa de contribuições (só faz commit se mudou)
+# A cada 6 horas: redesenha os cards (resumo, linguagens, horários) (só faz commit se mudou)
 # e gera o Pac-Man na branch "output".
 on:
   schedule:
@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 jobs:
-  atividade:
+  cards:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -31,7 +31,7 @@ jobs:
           if git diff --cached --quiet; then echo "sem mudanças"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Atualiza o mapa de contribuições"
+          git commit -m "Atualiza os cards do perfil"
           git push
 
   pacman:
