@@ -234,17 +234,32 @@ def projetos():
 
 
 def versionar():
-    """Põe ?v=<hash do arquivo> nos links das imagens: imagem nova, endereço novo, sem cache velho."""
+    """Copia cada imagem para assets/v/<nome>.<hash>.svg e aponta o README para essa cópia.
+
+    O GitHub redireciona as imagens do README para raw.githubusercontent.com descartando
+    a query string, então ?v= não fura o cache: o nome do arquivo precisa mudar.
+    """
+    pasta = OUT / "v"
+    pasta.mkdir(exist_ok=True)
     readme = ROOT.parent / "README.md"
     texto = readme.read_text(encoding="utf-8")
+    usados = set()
 
     def troca(m):
-        arq = OUT / m.group(1)
-        v = hashlib.sha256(arq.read_bytes()).hexdigest()[:8] if arq.exists() else ""
-        return f"assets/{m.group(1)}?v={v}" if v else m.group(0)
+        base = OUT / f"{m.group(1)}.svg"
+        if not base.exists():
+            return m.group(0)
+        dados = base.read_bytes()
+        nome = f"{m.group(1)}.{hashlib.sha256(dados).hexdigest()[:8]}.svg"
+        (pasta / nome).write_bytes(dados)
+        usados.add(nome)
+        return f"assets/v/{nome}"
 
-    novo = re.sub(r"assets/([\w.-]+\.svg)(?:\?v=\w+)?", troca, texto)
+    novo = re.sub(r"assets/(?:v/)?([a-z-]+?)(?:\.[0-9a-f]{8})?\.svg(?:\?v=\w+)?", troca, texto)
     readme.write_text(novo, encoding="utf-8")
+    for velho in pasta.glob("*.svg"):
+        if velho.name not in usados:
+            velho.unlink()
 
 
 if __name__ == "__main__":
