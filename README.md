@@ -1,53 +1,32 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff9500,100:34c759&height=200&section=header&text=Keven%20Costa&fontSize=56&fontColor=ffffff&fontAlignY=36&desc=Estudante%20de%20Sistemas%20de%20Informa%C3%A7%C3%A3o&descSize=18&descAlignY=58&animation=fadeIn" width="100%" alt="Keven Costa, estudante de Sistemas de Informação">
+<a href="https://github.com/KevsCosta"><img src="assets/header.svg" width="100%" alt="KEVEN COSTA. Sistemas de Informação. Cibersegurança, hardware e código."></a>
 
-<div align="center">
+<img src="assets/sec-whoami.svg" width="100%" alt="01 // WHOAMI">
 
-<a href="https://github.com/KevsCosta">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3500&pause=900&color=34C759&center=true&vCenter=true&width=620&lines=Ol%C3%A1%2C+eu+sou+Keven!+%F0%9F%91%8B;Estudante+de+Sistemas+de+Informa%C3%A7%C3%A3o+%F0%9F%92%BB;Criando+interfaces+com+HTML%2C+CSS+e+JS+%F0%9F%8E%A8;Aprendendo+Java%2C+C+e+Python+%E2%98%95;Sempre+construindo+algo+novo+%F0%9F%9A%80" alt="Olá, eu sou Keven! Estudante de Sistemas de Informação, criando interfaces com HTML, CSS e JS e aprendendo Java, C e Python.">
-</a>
+<img src="assets/terminal.svg" width="100%" alt="Terminal: keven costa, estudante de sistemas de informação. Gosto de entender como as coisas funcionam por dentro, e como elas quebram. Interesses: cibersegurança (redes, vulnerabilidades, defesa), hardware (arduino, sensores, protoboard) e front-end com cara própria. Status: Kev's Mercado no ar; estudando Java, C e Python; carregando Arduino e segurança.">
 
-<img src="https://komarev.com/ghpvc/?username=KevsCosta&label=visitas+no+perfil&color=34c759&style=flat" alt="Contador de visitas do perfil">
+<img src="assets/sec-setlist.svg" width="100%" alt="02 // SETLIST">
 
-</div>
+<img src="assets/setlist.svg" width="100%" alt="Setlist. Ao vivo: HTML + CSS, JavaScript, Git/GitHub, Figma. Em estúdio: Java, C, Python, Arduino. Bis: cibersegurança.">
 
-## 🧑‍💻 Sobre mim
+<img src="assets/sec-disco.svg" width="100%" alt="03 // DISCOGRAFIA">
 
-- 🎓 Estudante de **Sistemas de Informação**
-- 🛒 Construindo o **[Kev's Mercado](https://github.com/KevsCosta/kevs-mercado)**, uma loja online feita com JavaScript puro
-- 🌱 Aprendendo **Java**, **C** e **Python**
-- 🎨 Gosto de cuidar do visual: desenho interfaces no **Figma** antes de codar
-- 💬 Pode me chamar para trocar ideia sobre front-end, design e projetos de faculdade
-
-## 🛠️ Tecnologias & Ferramentas
+<a href="https://github.com/KevsCosta/kevs-mercado"><img src="assets/disco.svg" width="100%" alt="LP 01: Kev's Mercado. Loja de hortifrúti e empório numa página só, em HTML, CSS e JavaScript puro."></a>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=java,c,python,html,css,js,figma,git,github&perline=9" alt="Java, C, Python, HTML, CSS, JavaScript, Figma, Git e GitHub">
+  <a href="https://kevscosta.github.io/kevs-mercado/"><img src="https://img.shields.io/badge/%E2%96%B6%20TOCAR%20A%20DEMO-ff2a3d?style=for-the-badge" alt="Tocar a demo"></a>
+  <a href="https://github.com/KevsCosta/kevs-mercado"><img src="https://img.shields.io/badge/C%C3%93DIGO--FONTE-07070a?style=for-the-badge&logo=github&logoColor=00e5ff" alt="Código-fonte"></a>
 </p>
 
-## 🚀 Projeto em destaque
+<details>
+<summary><b>abrir o encarte</b> (print da loja)</summary>
+<br>
+<a href="https://kevscosta.github.io/kevs-mercado/"><img src="https://raw.githubusercontent.com/KevsCosta/kevs-mercado/main/docs/screenshots/vitrine.png" width="100%" alt="Vitrine do Kev's Mercado"></a>
+</details>
 
-<div align="center">
+<img src="assets/sec-sinal.svg" width="100%" alt="05 // SINAL">
 
-### 🍎 [Kev's Mercado](https://github.com/KevsCosta/kevs-mercado)
+<img src="https://streak-stats.demolab.com?user=KevsCosta&locale=pt_BR&hide_border=true&border_radius=0&background=07070A&stroke=1C1C26&ring=FF2A3D&fire=00E5FF&currStreakNum=F2F2F2&sideNums=F2F2F2&currStreakLabel=FF2A3D&sideLabels=00E5FF&dates=858594" width="100%" alt="Sequência de contribuições do KevsCosta">
 
-Loja de hortifrúti e empório com catálogo, sacola, checkout e painel administrativo.<br>
-HTML, CSS e JavaScript puro, com os dados salvos no navegador.
+<img src="assets/footer.svg" width="100%" alt="Volume no máximo. Código também.">
 
-<a href="https://kevscosta.github.io/kevs-mercado/">
-  <img src="https://raw.githubusercontent.com/KevsCosta/kevs-mercado/main/docs/screenshots/vitrine.png" width="85%" alt="Vitrine do Kev's Mercado">
-</a>
-
-<br><br>
-
-[![Ver demo](https://img.shields.io/badge/▶_Ver_demo-34c759?style=for-the-badge)](https://kevscosta.github.io/kevs-mercado/)
-[![Código](https://img.shields.io/badge/Código-1d1d1f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/KevsCosta/kevs-mercado)
-
-</div>
-
-## 🔥 Sequência de contribuições
-
-<div align="center">
-  <img src="https://streak-stats.demolab.com?user=KevsCosta&theme=tokyonight&hide_border=true&border_radius=12&ring=34C759&fire=FF9500&currStreakLabel=34C759&locale=pt_BR" alt="Sequência de contribuições do KevsCosta no GitHub">
-</div>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff9500,100:34c759&height=110&section=footer" width="100%" alt="">
+<sub>Fontes embutidas nos SVGs: Anton e Share Tech Mono, ambas sob a SIL Open Font License.</sub>
