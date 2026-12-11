@@ -15,7 +15,6 @@ from fontTools.ttLib import TTFont
 
 USUARIO = "KevsCosta"
 NOME = "Keven"
-FORMACAO = "Estudante de Sistemas de Informação"
 FICHA = [("ÁREA DE ESTUDO", "Segurança defensiva"), ("FOCO", "Detecção e análise de logs"), ("PROJETO PRINCIPAL", "Tocaia")]
 FORA = {"KevsCosta"}                   # repositórios fora da lista de projetos
 DESTAQUE = ["tocaia"]                  # sempre no topo da lista, nesta ordem
@@ -146,16 +145,15 @@ def rotulo(t, texto, y, w=1000):
 
 # ------------------------------------------------------------------ peças
 def header(t, sufixo):
-    W, H = 1000, 236
+    W, H = 1000, 198
     ficha = "".join(
-        f'<text class="c" x="{i*333}" y="196" font-size="12.5" letter-spacing="2" fill="{t["dim"]}">{esc(k)}</text>'
-        f'<text class="r" x="{i*333}" y="223" font-size="18" fill="{t["acc"] if i == len(FICHA) - 1 else t["txt"]}">{esc(v)}</text>'
+        f'<text class="c" x="{i*333}" y="158" font-size="12.5" letter-spacing="2" fill="{t["dim"]}">{esc(k)}</text>'
+        f'<text class="r" x="{i*333}" y="185" font-size="18" fill="{t["acc"] if i == len(FICHA) - 1 else t["txt"]}">{esc(v)}</text>'
         for i, (k, v) in enumerate(FICHA))
     svg(f"header{sufixo}.svg", W, H, f"""
 <text class="c" x="0" y="20" font-size="13" letter-spacing="2.6" fill="{t["acc"]}">PORTFÓLIO</text>
 <text class="p" x="-3" y="94" font-size="68" letter-spacing="-1.2" fill="{t["txt"]}">{esc(NOME)}</text>
-<text class="r" x="0" y="134" font-size="23" fill="{t["soft"]}">{esc(FORMACAO)}</text>
-<line x1="0" y1="164.5" x2="{W}" y2="164.5" stroke="{t["line"]}"/>
+<line x1="0" y1="126.5" x2="{W}" y2="126.5" stroke="{t["line"]}"/>
 {ficha}
 """)
 
