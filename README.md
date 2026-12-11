@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/header-claro.svg">
-  <img src="assets/header.svg" width="100%" alt="kevscosta: estudante de sistemas de informação, aprendendo segurança defensiva">
+  <img src="assets/header.svg" width="100%" alt="Keven, estudante de Sistemas de Informação. Área de estudo: segurança defensiva. Foco: detecção e análise de logs. Projeto principal: Tocaia">
 </picture>
 
 ### projetos

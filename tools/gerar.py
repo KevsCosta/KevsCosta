@@ -14,8 +14,9 @@ from fontTools import subset
 from fontTools.ttLib import TTFont
 
 USUARIO = "KevsCosta"
-NOME = "kevscosta"
-LINHA = "estudante de sistemas de informação · aprendendo segurança defensiva"
+NOME = "Keven"
+FORMACAO = "Estudante de Sistemas de Informação"
+FICHA = [("ÁREA DE ESTUDO", "Segurança defensiva"), ("FOCO", "Detecção e análise de logs"), ("PROJETO PRINCIPAL", "Tocaia")]
 FORA = {"KevsCosta"}                   # repositórios fora da lista de projetos
 DESTAQUE = ["tocaia"]                  # sempre no topo da lista, nesta ordem
 
@@ -30,7 +31,9 @@ MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parent / "assets"
 FILES = {"Head": ROOT / "fonts/SpaceGrotesk-Bold.ttf", "Num": ROOT / "fonts/SpaceGrotesk-Medium.ttf",
-         "Mono": ROOT / "fonts/JetBrainsMono-Regular.ttf"}
+         "Mono": ROOT / "fonts/JetBrainsMono-Regular.ttf",
+         "Plex": ROOT / "fonts/IBMPlexSans-SemiBold.ttf", "Reg": ROOT / "fonts/IBMPlexSans-Regular.ttf",
+         "Code": ROOT / "fonts/IBMPlexMono-Regular.ttf"}
 _fonts = {k: TTFont(v, recalcTimestamp=False) for k, v in FILES.items()}
 
 
@@ -99,7 +102,8 @@ def svg(name, w, h, body):
             print(f"  ! {name}: {fn} sem glifo para {falta}")
     doc = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 <defs><style>{"".join(face(f, visible) for f in used)}
-.h{{font-family:'Head',sans-serif;font-weight:700}} .n{{font-family:'Num',sans-serif;font-weight:500}} .m{{font-family:'Mono',monospace}}</style></defs>
+.h{{font-family:'Head',sans-serif;font-weight:700}} .n{{font-family:'Num',sans-serif;font-weight:500}} .m{{font-family:'Mono',monospace}}
+.p{{font-family:'Plex',sans-serif;font-weight:600}} .r{{font-family:'Reg',sans-serif}} .c{{font-family:'Code',monospace}}</style></defs>
 {body}
 </svg>"""
     path = OUT / name
@@ -142,12 +146,17 @@ def rotulo(t, texto, y, w=1000):
 
 # ------------------------------------------------------------------ peças
 def header(t, sufixo):
-    W, H = 1000, 132
-    tw = adv("Head", NOME, 68, -2.5)
+    W, H = 1000, 236
+    ficha = "".join(
+        f'<text class="c" x="{i*333}" y="196" font-size="12.5" letter-spacing="2" fill="{t["dim"]}">{esc(k)}</text>'
+        f'<text class="r" x="{i*333}" y="223" font-size="18" fill="{t["acc"] if i == len(FICHA) - 1 else t["txt"]}">{esc(v)}</text>'
+        for i, (k, v) in enumerate(FICHA))
     svg(f"header{sufixo}.svg", W, H, f"""
-<text class="h" x="-3" y="66" font-size="68" letter-spacing="-2.5" fill="{t["txt"]}">{esc(NOME)}</text>
-<circle cx="{tw+6:.1f}" cy="60" r="6" fill="{t["acc"]}"/>
-<text class="m" x="0" y="110" font-size="16" fill="{t["soft"]}">{esc(LINHA)}</text>
+<text class="c" x="0" y="20" font-size="13" letter-spacing="2.6" fill="{t["acc"]}">PORTFÓLIO</text>
+<text class="p" x="-3" y="94" font-size="68" letter-spacing="-1.2" fill="{t["txt"]}">{esc(NOME)}</text>
+<text class="r" x="0" y="134" font-size="23" fill="{t["soft"]}">{esc(FORMACAO)}</text>
+<line x1="0" y1="164.5" x2="{W}" y2="164.5" stroke="{t["line"]}"/>
+{ficha}
 """)
 
 
