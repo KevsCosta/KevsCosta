@@ -1,8 +1,6 @@
-<img src="assets/header.svg" width="100%" alt="KevsCosta: sistemas de informação, segurança defensiva">
+<img src="assets/header.svg" width="100%" alt="KevsCosta, blue team: sistemas de informação e segurança defensiva, com um gráfico de eventos detectando força bruta">
 
 Estudante de Sistemas de Informação. Gosto de entender como as coisas funcionam por dentro, e como elas quebram.
-
-**agora:** estudando engenharia de detecção (regras, correlação de logs, MITRE ATT&CK) e anotando o caminho em [anotacoes](https://github.com/KevsCosta/anotacoes).
 
 ### projetos
 

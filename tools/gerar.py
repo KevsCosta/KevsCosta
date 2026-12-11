@@ -21,6 +21,7 @@ LINGUAGEM = {"anotacoes": "Markdown"}  # quando a linguagem detectada pelo GitHu
 FUSO = -3                 # horário de Brasília
 
 BG, PANEL, BORDER, ACC, TXT, SOFT, DIM = "#05080c", "#0a1117", "#173039", "#2cc5d8", "#e6edf3", "#a9b6bf", "#5f707b"
+ALERT = "#ff4d5e"
 PALETA = ["#2cc5d8", "#1a8797", "#7fe6f2", "#0f5561", "#a9b6bf", "#5f707b"]
 
 ROOT = Path(__file__).resolve().parent
@@ -112,14 +113,57 @@ def svg(name, w, h, body):
 
 
 def header():
-    W, H, x, y = 1000, 150, 40, 84
-    tw = adv("Head", TITULO, 56)
+    W, H = 1000, 220
+    x, y = 44, 104
+    # painel do "SIEM": volume de eventos rolando, com um pico acima do limiar
+    px, py, pw, ph = 556, 40, 404, 140
+    base, topo = py + ph - 22, py + 40
+    periodo, passo = pw, 8
+    n = periodo // passo
+    pico = 31
+    vals = []
+    for i in range(n):
+        ruido = ((i * 73 + 17) % 29) / 29
+        v = .12 + .16 * ruido + .06 * math.sin(i / 3.1)
+        dist = abs(i - pico)
+        if dist <= 3:
+            v = max(v, [1, .78, .42, .2][dist])
+        vals.append(v)
+    pts = [(i * passo, base - vals[i % n] * (base - topo)) for i in range(2 * n + 1)]
+    curva = monotone(pts)
+    area = f"{curva}L{2*periodo} {base}L0 {base}Z"
+    limiar = base - .62 * (base - topo)
+    marcas = ""
+    for k in (0, 1):
+        mx, my = k * periodo + pico * passo, pts[pico][1]
+        marcas += (f'<line x1="{mx}" y1="{my-6}" x2="{mx}" y2="{py+20}" stroke="{ALERT}" stroke-dasharray="2 3"/>'
+                   f'<circle cx="{mx}" cy="{my}" r="3.5" fill="{ALERT}"/>'
+                   f'<circle class="ping" cx="{mx}" cy="{my}" r="3.5" fill="none" stroke="{ALERT}"/>'
+                   f'<text class="m" x="{mx+8}" y="{py+30}" font-size="10" fill="{ALERT}">T1110 · BRUTE FORCE</text>')
+    css = (f"@keyframes rola{{to{{transform:translateX(-{periodo}px)}}}} .rola{{animation:rola 14s linear infinite}}"
+           "@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(4);opacity:0}}"
+           ".ping{transform-box:fill-box;transform-origin:center;animation:ping 1.6s ease-out infinite}")
+    tw = adv("Head", TITULO, 62)
     svg("header.svg", W, H, f"""
+<style>{css}</style>
 <rect width="{W}" height="{H}" fill="{BG}"/>
-<path d="M10 30V10H30 M{W-30} 10H{W-10}V30 M{W-10} {H-30}V{H-10}H{W-30} M30 {H-10}H10V{H-30}" fill="none" stroke="{ACC}" stroke-width="1.5" opacity=".7"/>
-<text class="h" x="{x}" y="{y}" font-size="56" fill="{TXT}">{html.escape(TITULO)}</text>
-<rect class="blink" x="{x+tw+6:.1f}" y="{y-6}" width="26" height="6" fill="{ACC}"/>
-<text class="m" x="{x+2}" y="{y+34}" font-size="13" fill="{DIM}">{html.escape(SUBTITULO)}</text>
+<text class="m" x="{x+2}" y="{y-58}" font-size="11" fill="{ACC}">// BLUE TEAM</text>
+<text class="h" x="{x}" y="{y}" font-size="62" fill="{TXT}">{html.escape(TITULO)}</text>
+<rect class="blink" x="{x+tw+6:.1f}" y="{y-7}" width="26" height="7" fill="{ACC}"/>
+<text class="m" x="{x+2}" y="{y+36}" font-size="13" fill="{SOFT}">{html.escape(SUBTITULO)}</text>
+<text class="m" x="{x+2}" y="{y+62}" font-size="11" fill="{DIM}">detecção · logs · mitre att&amp;ck · hardware</text>
+<rect x="{px}" y="{py}" width="{pw}" height="{ph}" fill="{PANEL}" stroke="{BORDER}"/>
+<text class="m" x="{px+14}" y="{py+18}" font-size="10" fill="{DIM}">EVENTOS / MIN</text>
+<clipPath id="janela"><rect x="{px+1}" y="{py+1}" width="{pw-2}" height="{ph-2}"/></clipPath>
+<linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ACC}" stop-opacity=".35"/><stop offset="1" stop-color="{ACC}" stop-opacity="0"/></linearGradient>
+<g clip-path="url(#janela)"><g transform="translate({px} 0)"><g class="rola">
+<path d="{area}" fill="url(#ga)"/>
+<path d="{curva}" fill="none" stroke="{ACC}" stroke-width="1.6"/>
+{marcas}
+</g></g></g>
+<line x1="{px}" y1="{limiar:.1f}" x2="{px+pw}" y2="{limiar:.1f}" stroke="{SOFT}" stroke-opacity=".5" stroke-dasharray="4 4"/>
+<text class="m" x="{px+pw-10}" y="{limiar-6:.1f}" font-size="9" fill="{DIM}" text-anchor="end">LIMIAR</text>
+<line x1="{px}" y1="{base}" x2="{px+pw}" y2="{base}" stroke="{BORDER}"/>
 """)
 
 
