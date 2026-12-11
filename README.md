@@ -10,7 +10,12 @@ Mini SIEM que roda no navegador: lê `auth.log` e `access.log`, detecta o ataque
 
 <a href="https://kevscosta.github.io/tocaia/?amostra"><img src="https://raw.githubusercontent.com/KevsCosta/tocaia/main/docs/painel.png" width="100%" alt="Tocaia analisando logs: alertas, incidentes e linha do tempo"></a>
 
-<img src="assets/atividade.svg" width="100%" alt="Mapa de contribuições do último ano">
+<img src="assets/resumo.svg" width="100%" alt="Resumo: contribuições no último ano, dias ativos, parcela em repositórios privados e gráfico de contribuições por mês">
+
+<p>
+  <img src="assets/linguagens.svg" width="49%" alt="Linguagens por volume de código nos repositórios públicos">
+  <img src="assets/horas.svg" width="49%" alt="Commits por hora do dia, horário de Brasília">
+</p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KevsCosta/KevsCosta/output/pacman-contribution-graph-dark.svg">

@@ -6,7 +6,8 @@
 A Action .github/workflows/perfil.yml roda isto a cada 6 horas e só faz commit
 quando algo mudou. Fontes embutidas: Chakra Petch e Share Tech Mono (SIL OFL).
 """
-import base64, html, io, json, os, re, subprocess, urllib.request
+import base64, html, io, json, math, os, re, subprocess, urllib.request
+from datetime import date, datetime
 from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -14,8 +15,11 @@ from fontTools.ttLib import TTFont
 USUARIO = "KevsCosta"
 TITULO = "KevsCosta"
 SUBTITULO = "sistemas de informação · segurança defensiva"
+FORA = {"kevs-mercado"}  # repositórios ignorados nas linguagens e horários
+FUSO = -3                 # horário de Brasília
 
-BG, BORDER, ACC, TXT, SOFT, DIM = "#05080c", "#173039", "#2cc5d8", "#e6edf3", "#a9b6bf", "#5f707b"
+BG, PANEL, BORDER, ACC, TXT, SOFT, DIM = "#05080c", "#0a1117", "#173039", "#2cc5d8", "#e6edf3", "#a9b6bf", "#5f707b"
+PALETA = ["#2cc5d8", "#1a8797", "#7fe6f2", "#0f5561", "#a9b6bf", "#5f707b"]
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parent / "assets"
@@ -37,15 +41,37 @@ def _api(path, body=None):
 
 
 def coletar():
-    q = """query($u:String!){ user(login:$u){ contributionsCollection{ restrictedContributionsCount
+    q = """query($u:String!){ user(login:$u){ createdAt
+          repositories(privacy:PUBLIC, ownerAffiliations:OWNER){ totalCount }
+          contributionsCollection{ restrictedContributionsCount
           contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionCount } } } } } }"""
-    cc = _api("graphql", {"query": q, "variables": {"u": USUARIO}})["data"]["user"]["contributionsCollection"]
-    weeks = [[(d["date"], d["contributionCount"]) for d in w["contributionDays"]] for w in cc["contributionCalendar"]["weeks"]]
+    user = _api("graphql", {"query": q, "variables": {"u": USUARIO}})["data"]["user"]
+    cc = user["contributionsCollection"]
+    days = [(d["date"], d["contributionCount"]) for w in cc["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
+
+    meses = {}
+    for dia, n in days:
+        meses[dia[:7]] = meses.get(dia[:7], 0) + n
+
+    linguagens, horas = {}, [0] * 24
+    repos = [r["name"] for r in _api(f"users/{USUARIO}/repos?type=owner&per_page=100")
+             if not r["private"] and not r["fork"] and r["name"] not in FORA]
+    for nome in repos:
+        for lang, n in _api(f"repos/{USUARIO}/{nome}/languages").items():
+            linguagens[lang] = linguagens.get(lang, 0) + n
+        for c in _api(f"repos/{USUARIO}/{nome}/commits?author={USUARIO}&per_page=100"):
+            utc = datetime.fromisoformat(c["commit"]["author"]["date"].replace("Z", "+00:00"))
+            horas[(utc.hour + FUSO) % 24] += 1
+
     return {
-        "weeks": weeks,
+        "meses": sorted(meses.items())[-13:],
         "total": cc["contributionCalendar"]["totalContributions"],
         "private": cc["restrictedContributionsCount"],
-        "active": sum(1 for w in weeks for _, n in w if n),
+        "active": sum(1 for _, n in days if n),
+        "repos": user["repositories"]["totalCount"],
+        "desde": user["createdAt"][:10],
+        "linguagens": sorted(linguagens.items(), key=lambda kv: -kv[1]),
+        "horas": horas,
     }
 
 
@@ -95,36 +121,136 @@ def header():
 """)
 
 
-def atividade(d):
-    W, cell, gap = 1000, 13, 3
-    weeks = d["weeks"][-53:]
-    gw = len(weeks) * (cell + gap) - gap
-    gx, gy = (W - gw) / 2, 64
-    H = gy + 7 * (cell + gap) + 10
-    counts = sorted(n for wk in weeks for _, n in wk if n)
-    cuts = [counts[int(len(counts) * q)] for q in (.25, .5, .75)] if counts else [1, 2, 3]
-    ops = [0, .28, .5, .75, 1]
-    meses = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
-    parts, last = [], None
-    for i, wk in enumerate(weeks):
-        for j, (_, n) in enumerate(wk):
-            lv = 0 if not n else 1 + sum(n > c for c in cuts)
-            fill = f'fill="{BORDER}" fill-opacity=".6"' if not lv else f'fill="{ACC}" fill-opacity="{ops[lv]}"'
-            parts.append(f'<rect x="{gx + i*(cell+gap):.1f}" y="{gy + j*(cell+gap)}" width="{cell}" height="{cell}" {fill}/>')
-        m = int(wk[0][0][5:7])
-        if m != last and i < len(weeks) - 2:
-            parts.append(f'<text class="m" x="{gx + i*(cell+gap):.1f}" y="{gy-10}" font-size="10" fill="{DIM}">{meses[m-1]}</text>')
-            last = m
+MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+
+
+def nice(maxv, n=4):
+    raw = max(maxv, 1) / n
+    mag = 10 ** math.floor(math.log10(raw))
+    step = next(m * mag for m in (1, 2, 2.5, 5, 10) if m * mag >= raw)
+    step = max(1, round(step)) if maxv >= n else 1
+    return step, step * math.ceil(max(maxv, 1) / step)
+
+
+def monotone(pts):
+    """Curva suave que não ultrapassa os dados (Fritsch-Carlson), em comandos SVG."""
+    n = len(pts)
+    if n < 2:
+        return ""
+    dx = [pts[i + 1][0] - pts[i][0] for i in range(n - 1)]
+    d = [(pts[i + 1][1] - pts[i][1]) / dx[i] for i in range(n - 1)]
+    m = [d[0]] + [0 if d[i - 1] * d[i] <= 0 else (d[i - 1] + d[i]) / 2 for i in range(1, n - 1)] + [d[-1]]
+    for i in range(n - 1):
+        if d[i] == 0:
+            m[i] = m[i + 1] = 0
+            continue
+        a, b = m[i] / d[i], m[i + 1] / d[i]
+        if a * a + b * b > 9:
+            t = 3 / math.hypot(a, b)
+            m[i], m[i + 1] = t * a * d[i], t * b * d[i]
+    out = []
+    for i in range(n - 1):
+        (x0, y0), (x1, y1), h = pts[i], pts[i + 1], dx[i] / 3
+        out.append(f"C{x0+h:.1f} {y0+m[i]*h:.1f} {x1-h:.1f} {y1-m[i+1]*h:.1f} {x1:.1f} {y1:.1f}")
+    return f"M{pts[0][0]:.1f} {pts[0][1]:.1f}" + "".join(out)
+
+
+def card(w, h, titulo, direita=""):
+    return (f'<rect width="{w}" height="{h}" fill="{BG}"/>'
+            f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" fill="{PANEL}" stroke="{BORDER}"/>'
+            f'<text class="m" x="28" y="38" font-size="11" fill="{ACC}">{html.escape(titulo)}</text>'
+            + (f'<text class="m" x="{w-28}" y="38" font-size="10" fill="{DIM}" text-anchor="end">{html.escape(direita)}</text>' if direita else ""))
+
+
+def resumo(d):
+    W, H = 1000, 250
     pct = round(100 * d["private"] / d["total"]) if d["total"] else 0
-    resumo = f"{d['total']} contribuições no último ano · {d['active']} dias ativos · {pct}% em repositórios privados"
-    svg("atividade.svg", W, H, f"""
-<rect width="{W}" height="{H}" fill="{BG}"/>
-<text class="m" x="{gx:.1f}" y="26" font-size="12" fill="{SOFT}">{html.escape(resumo)}</text>
-{''.join(parts)}
+    desde = date.fromisoformat(d["desde"])
+    linhas = [
+        f"{d['total']} contribuições no último ano",
+        f"{d['active']} dias com atividade",
+        f"{pct}% em repositórios privados",
+        f"{d['repos']} repositórios públicos · desde {MESES[desde.month-1]}/{desde.year}",
+    ]
+    texto = "".join(f'<rect x="30" y="{92+i*34}" width="6" height="6" fill="{ACC}"/>'
+                    f'<text class="m" x="48" y="{99+i*34}" font-size="13" fill="{SOFT}">{html.escape(t)}</text>'
+                    for i, t in enumerate(linhas))
+    # gráfico de área: contribuições por mês
+    cx0, cx1, cy0, cy1 = 520, 920, 60, 200
+    vals = [n for _, n in d["meses"]]
+    step, top = nice(max(vals))
+    xs = [cx0 + i * (cx1 - cx0) / (len(vals) - 1) for i in range(len(vals))]
+    ys = [cy1 - v / top * (cy1 - cy0) for v in vals]
+    curva = monotone(list(zip(xs, ys)))
+    area = f"{curva}L{cx1} {cy1}L{cx0} {cy1}Z"
+    ticks = "".join(f'<line x1="{cx1}" y1="{cy1 - t/top*(cy1-cy0):.1f}" x2="{cx1+5}" y2="{cy1 - t/top*(cy1-cy0):.1f}" stroke="{DIM}"/>'
+                    f'<text class="m" x="{cx1+10}" y="{cy1 - t/top*(cy1-cy0)+4:.1f}" font-size="10" fill="{DIM}">{t}</text>'
+                    for t in range(0, top + 1, step))
+    rotulos = "".join(f'<text class="m" x="{xs[i]:.1f}" y="{cy1+20}" font-size="10" fill="{DIM}" text-anchor="middle">{MESES[int(m[5:])-1]}/{m[2:4]}</text>'
+                      for i, (m, _) in enumerate(d["meses"]) if i % 2 == 0)
+    svg("resumo.svg", W, H, f"""
+{card(W, H, "", "contribuições por mês")}
+<text class="h" x="28" y="56" font-size="28" fill="{TXT}">{html.escape(TITULO)}</text>
+{texto}
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ACC}" stop-opacity=".45"/><stop offset="1" stop-color="{ACC}" stop-opacity=".03"/></linearGradient>
+<path d="{area}" fill="url(#g)"/>
+<path d="{curva}" fill="none" stroke="{ACC}" stroke-width="2"/>
+<line x1="{cx0}" y1="{cy1}" x2="{cx1}" y2="{cy1}" stroke="{BORDER}"/>
+<line x1="{cx1}" y1="{cy0}" x2="{cx1}" y2="{cy1}" stroke="{DIM}"/>
+{ticks}{rotulos}
+""")
+
+
+def linguagens(d):
+    W, H = 490, 280
+    total = sum(n for _, n in d["linguagens"]) or 1
+    itens = d["linguagens"][:5]
+    resto = total - sum(n for _, n in itens)
+    if resto > 0:
+        itens.append(("outras", resto))
+    cx, cy, r, sw = 368, 160, 72, 24
+    circ = 2 * math.pi * r
+    arcos, legenda, acc = [], [], 0
+    for i, (lang, n) in enumerate(itens):
+        frac = n / total
+        seg = max(frac * circ - 2, 0.5)
+        arcos.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="none" stroke="{PALETA[i]}" stroke-width="{sw}" '
+                     f'stroke-dasharray="{seg:.2f} {circ:.2f}" stroke-dashoffset="{-acc*circ:.2f}" transform="rotate(-90 {cx} {cy})"/>')
+        acc += frac
+        y = 86 + i * 32
+        legenda.append(f'<rect x="28" y="{y-11}" width="12" height="12" fill="{PALETA[i]}"/>'
+                       f'<text class="m" x="50" y="{y}" font-size="13" fill="{TXT}">{html.escape(lang)}</text>'
+                       f'<text class="m" x="236" y="{y}" font-size="12" fill="{DIM}" text-anchor="end">{frac*100:.0f}%</text>')
+    svg("linguagens.svg", W, H, f"""
+{card(W, H, "LINGUAGENS", "por volume de código")}
+{''.join(legenda)}{''.join(arcos)}
+""")
+
+
+def horas(d):
+    W, H = 490, 280
+    x0, x1, y0, y1 = 58, 462, 68, 228
+    v = d["horas"]
+    step, top = nice(max(v))
+    bw = (x1 - x0) / 24
+    barras = "".join(f'<rect x="{x0 + h*bw + 2:.1f}" y="{y1 - n/top*(y1-y0):.1f}" width="{bw-4:.1f}" height="{n/top*(y1-y0):.1f}" fill="{ACC}"/>'
+                     for h, n in enumerate(v) if n)
+    ticks = "".join(f'<line x1="{x0-5}" y1="{y1 - t/top*(y1-y0):.1f}" x2="{x0}" y2="{y1 - t/top*(y1-y0):.1f}" stroke="{DIM}"/>'
+                    f'<text class="m" x="{x0-10}" y="{y1 - t/top*(y1-y0)+4:.1f}" font-size="10" fill="{DIM}" text-anchor="end">{t}</text>'
+                    for t in range(0, top + 1, step))
+    xl = "".join(f'<text class="m" x="{x0 + h*bw + bw/2:.1f}" y="{y1+20}" font-size="10" fill="{DIM}" text-anchor="middle">{h}h</text>' for h in (0, 6, 12, 18, 23))
+    svg("horas.svg", W, H, f"""
+{card(W, H, "COMMITS POR HORA", "utc-3")}
+<line x1="{x0}" y1="{y1}" x2="{x1}" y2="{y1}" stroke="{BORDER}"/>
+<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y1}" stroke="{DIM}"/>
+{ticks}{barras}{xl}
 """)
 
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
+    dados = coletar()
     header()
-    atividade(coletar())
+    resumo(dados)
+    linguagens(dados)
+    horas(dados)
