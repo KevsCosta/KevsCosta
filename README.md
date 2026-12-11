@@ -1,15 +1,13 @@
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/header-claro.svg">
-  <img src="assets/header.svg" width="100%" alt="kevscosta: blue team, detecção, sistemas de informação">
+  <img src="assets/header.svg" width="100%" alt="kevscosta: estudante de sistemas de informação, blue team">
 </picture>
-
-Estudante de Sistemas de Informação. Gosto de entender como as coisas funcionam por dentro, e como elas quebram.
 
 ### projetos
 
 <!-- projetos:inicio -->
-- **[tocaia](https://github.com/KevsCosta/tocaia)** · JavaScript · [demo](https://kevscosta.github.io/tocaia/?amostra)<br>Mini SIEM que fica de tocaia nos seus logs: lê auth.log e access.log no navegador, detecta ataques, correlaciona em incidentes e mapeia no MITRE ATT&CK
-- **[anotacoes](https://github.com/KevsCosta/anotacoes)** · Markdown<br>Anotações de segurança defensiva: detecção, logs e MITRE ATT&CK
+- **[tocaia](https://github.com/KevsCosta/tocaia)** · Mini SIEM no navegador: lê auth.log e access.log, detecta ataques e mapeia no MITRE ATT&CK · [demo](https://kevscosta.github.io/tocaia/?amostra)
+- **[anotacoes](https://github.com/KevsCosta/anotacoes)** · O que vou aprendendo sobre detecção e logs
 <!-- projetos:fim -->
 
 <a href="https://kevscosta.github.io/tocaia/?amostra"><img src="https://raw.githubusercontent.com/KevsCosta/tocaia/main/docs/painel.png" width="100%" alt="Tocaia analisando logs: alertas, incidentes e linha do tempo"></a>

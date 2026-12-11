@@ -15,10 +15,9 @@ from fontTools.ttLib import TTFont
 
 USUARIO = "KevsCosta"
 NOME = "kevscosta"
-LINHA = "blue team · detecção · sistemas de informação"
+LINHA = "estudante de sistemas de informação · blue team"
 FORA = {"KevsCosta"}                   # repositórios fora da lista de projetos
 DESTAQUE = ["tocaia"]                  # sempre no topo da lista, nesta ordem
-LINGUAGEM = {"anotacoes": "Markdown"}  # quando a linguagem detectada pelo GitHub engana
 
 TEMAS = {
     "": {"txt": "#e6edf3", "soft": "#9da7b1", "dim": "#6e7781", "line": "#30363d", "acc": "#2cc5d8",
@@ -50,7 +49,6 @@ def _api(path, body=None):
 
 def coletar():
     q = """query($u:String!){ user(login:$u){
-          repositories(privacy:PUBLIC, ownerAffiliations:OWNER){ totalCount }
           contributionsCollection{ restrictedContributionsCount
           contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionCount } } } } } }"""
     user = _api("graphql", {"query": q, "variables": {"u": USUARIO}})["data"]["user"]
@@ -69,7 +67,6 @@ def coletar():
         "total": cc["contributionCalendar"]["totalContributions"],
         "private": cc["restrictedContributionsCount"],
         "active": sum(1 for _, n in days if n),
-        "repos": user["repositories"]["totalCount"],
         "linguagens": sorted(linguagens.items(), key=lambda kv: -kv[1]),
     }
 
@@ -158,10 +155,10 @@ def atividade(d, t, sufixo):
     W = 1000
     pct = round(100 * d["private"] / d["total"]) if d["total"] else 0
     stats = [(str(d["total"]), "contribuições"), (str(d["active"]), "dias ativos"),
-             (f"{pct}%", "em repositórios privados"), (str(d["repos"]), "repositórios públicos")]
+             (f"{pct}%", "em repositórios privados")]
     partes = [rotulo(t, "ATIVIDADE · ÚLTIMOS 12 MESES", 16)]
     for i, (v, l) in enumerate(stats):
-        x = i * 250
+        x = i * 333
         partes.append(f'<text class="n" x="{x-2}" y="84" font-size="44" letter-spacing="-1" fill="{t["txt"]}">{esc(v)}</text>'
                       f'<text class="m" x="{x}" y="112" font-size="14" fill="{t["dim"]}">{esc(l)}</text>')
 
@@ -187,7 +184,7 @@ def atividade(d, t, sufixo):
 
     # linguagens: uma barra fina e a legenda em linha
     yl = 318
-    partes.append(rotulo(t, "LINGUAGENS · REPOSITÓRIOS PÚBLICOS", yl))
+    partes.append(rotulo(t, "LINGUAGENS", yl))
     total = sum(n for _, n in d["linguagens"]) or 1
     itens = d["linguagens"][:4]
     resto = total - sum(n for _, n in itens)
@@ -215,12 +212,9 @@ def projetos():
     repos.sort(key=lambda r: DESTAQUE.index(r["name"]) if r["name"] in DESTAQUE else len(DESTAQUE))
     linhas = []
     for r in repos:
-        extras = [LINGUAGEM.get(r["name"], r["language"] or "")]
-        if r["homepage"]:
-            extras.append(f"[demo]({r['homepage']})")
-        meta = " · ".join(e for e in extras if e)
-        linhas.append(f"- **[{r['name']}]({r['html_url']})**" + (f" · {meta}" if meta else "")
-                      + (f"<br>{r['description']}" if r["description"] else ""))
+        demo = f" · [demo]({r['homepage']})" if r["homepage"] else ""
+        desc = f" · {r['description']}" if r["description"] else ""
+        linhas.append(f"- **[{r['name']}]({r['html_url']})**{desc}{demo}")
     inicio, fim = "<!-- projetos:inicio -->", "<!-- projetos:fim -->"
     readme = ROOT.parent / "README.md"
     texto = readme.read_text(encoding="utf-8")
