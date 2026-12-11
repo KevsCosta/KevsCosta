@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/header-claro.7c8f1674.svg">
-  <img src="assets/v/header.d96fa275.svg" width="100%" alt="Keven. Área de estudo: segurança defensiva. Foco: detecção e análise de logs. Projeto principal: Tocaia">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/header-claro.199b306a.svg">
+  <img src="assets/v/header.22110600.svg" width="100%" alt="Keven. Área de estudo: segurança defensiva. Foco: detecção e análise de logs. Projeto principal: Tocaia">
 </picture>
 
 ### projetos
@@ -15,8 +15,8 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.34f766cb.svg">
-  <img src="assets/v/atividade.29396de4.svg" width="100%" alt="Atividade nos últimos 12 meses: contribuições, dias ativos, parcela em repositórios privados, contribuições por mês e linguagens">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.d7170aca.svg">
+  <img src="assets/v/atividade.bca6cb3b.svg" width="100%" alt="Atividade nos últimos 12 meses: contribuições, dias ativos, parcela em repositórios privados, contribuições por mês e linguagens">
 </picture>
 
 <br><br>
