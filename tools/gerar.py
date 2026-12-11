@@ -15,7 +15,7 @@ from fontTools.ttLib import TTFont
 
 USUARIO = "KevsCosta"
 NOME = "kevscosta"
-LINHA = "estudante de sistemas de informação · blue team"
+LINHA = "estudante de sistemas de informação · aprendendo segurança defensiva"
 FORA = {"KevsCosta"}                   # repositórios fora da lista de projetos
 DESTAQUE = ["tocaia"]                  # sempre no topo da lista, nesta ordem
 

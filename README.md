@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/header-claro.svg">
-  <img src="assets/header.svg" width="100%" alt="kevscosta: estudante de sistemas de informação, blue team">
+  <img src="assets/header.svg" width="100%" alt="kevscosta: estudante de sistemas de informação, aprendendo segurança defensiva">
 </picture>
 
 ### projetos
