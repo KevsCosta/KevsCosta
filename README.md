@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/header-claro.svg?v=f8bb14e7">
-  <img src="assets/header.svg?v=6a8a3a74" width="100%" alt="Keven, estudante de Sistemas de Informação. Área de estudo: segurança defensiva. Foco: detecção e análise de logs. Projeto principal: Tocaia">
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-claro.svg?v=43301af1">
+  <img src="assets/header.svg?v=92c55d4a" width="100%" alt="Keven, estudante de Sistemas de Informação. Área de estudo: segurança defensiva. Foco: detecção e análise de logs. Projeto principal: Tocaia">
 </picture>
 
 ### projetos
@@ -15,8 +15,8 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/atividade-claro.svg?v=70f6d8a2">
-  <img src="assets/atividade.svg?v=509dc92d" width="100%" alt="Atividade nos últimos 12 meses: contribuições, dias ativos, parcela em repositórios privados, contribuições por mês e linguagens">
+  <source media="(prefers-color-scheme: light)" srcset="assets/atividade-claro.svg?v=80b4debf">
+  <img src="assets/atividade.svg?v=b76e8137" width="100%" alt="Atividade nos últimos 12 meses: contribuições, dias ativos, parcela em repositórios privados, contribuições por mês e linguagens">
 </picture>
 
 <br><br>
