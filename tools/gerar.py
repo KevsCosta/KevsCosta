@@ -15,7 +15,9 @@ from fontTools.ttLib import TTFont
 USUARIO = "KevsCosta"
 TITULO = "KevsCosta"
 SUBTITULO = "sistemas de informação · segurança defensiva"
-FORA = {"kevs-mercado"}  # repositórios ignorados nas linguagens e horários
+FORA = {"KevsCosta"}  # repositórios ignorados na lista de projetos
+DESTAQUE = ["tocaia"]  # sempre no topo da lista, nesta ordem
+LINGUAGEM = {"anotacoes": "Markdown"}  # quando a linguagem detectada pelo GitHub engana
 FUSO = -3                 # horário de Brasília
 
 BG, PANEL, BORDER, ACC, TXT, SOFT, DIM = "#05080c", "#0a1117", "#173039", "#2cc5d8", "#e6edf3", "#a9b6bf", "#5f707b"
@@ -55,7 +57,7 @@ def coletar():
 
     linguagens, horas = {}, [0] * 24
     repos = [r["name"] for r in _api(f"users/{USUARIO}/repos?type=owner&per_page=100")
-             if not r["private"] and not r["fork"] and r["name"] not in FORA]
+             if not r["private"] and not r["fork"]]
     for nome in repos:
         for lang, n in _api(f"repos/{USUARIO}/{nome}/languages").items():
             linguagens[lang] = linguagens.get(lang, 0) + n
@@ -247,6 +249,28 @@ def horas(d):
 """)
 
 
+def projetos():
+    """Reescreve a lista de projetos no README, entre os marcadores."""
+    repos = [r for r in _api(f"users/{USUARIO}/repos?type=owner&sort=pushed&per_page=100")
+             if not r["private"] and not r["fork"] and not r["archived"] and r["name"] not in FORA]
+    repos.sort(key=lambda r: DESTAQUE.index(r["name"]) if r["name"] in DESTAQUE else len(DESTAQUE))
+    linhas = []
+    for r in repos:
+        extras = [LINGUAGEM.get(r["name"], r["language"] or "")]
+        if r["homepage"]:
+            extras.append(f"[demo]({r['homepage']})")
+        meta = " · ".join(e for e in extras if e)
+        linhas.append(f"- **[{r['name']}]({r['html_url']})**" + (f" · {meta}" if meta else "")
+                      + (f"<br>{r['description']}" if r["description"] else ""))
+    inicio, fim = "<!-- projetos:inicio -->", "<!-- projetos:fim -->"
+    readme = ROOT.parent / "README.md"
+    texto = readme.read_text(encoding="utf-8")
+    a, b = texto.index(inicio), texto.index(fim) + len(fim)
+    novo = texto[:a] + inicio + "\n" + "\n".join(linhas) + "\n" + fim + texto[b:]
+    readme.write_text(novo, encoding="utf-8")
+    print(f"README.md: {len(linhas)} projetos{'' if novo != texto else ' (sem mudança)'}")
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     dados = coletar()
@@ -254,3 +278,4 @@ if __name__ == "__main__":
     resumo(dados)
     linguagens(dados)
     horas(dados)
+    projetos()
