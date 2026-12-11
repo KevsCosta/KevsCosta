@@ -9,6 +9,18 @@
   <a href="https://github.com/KevsCosta/kevs-mercado"><img src="assets/btn-codigo.svg" alt="Ver o código"></a>
 </p>
 
+<img src="assets/sec-fliperama.svg" width="100%" alt="05 / Fliperama">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KevsCosta/KevsCosta/output/pacman-contribution-graph-dark.svg">
+  <img src="https://raw.githubusercontent.com/KevsCosta/KevsCosta/output/pacman-contribution-graph.svg" width="100%" alt="Pac-Man comendo o gráfico de contribuições">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KevsCosta/KevsCosta/output/breakout-contribution-graph-dark.svg">
+  <img src="https://raw.githubusercontent.com/KevsCosta/KevsCosta/output/breakout-contribution-graph.svg" width="100%" alt="Breakout quebrando o gráfico de contribuições">
+</picture>
+
 <img src="assets/sec-sinal.svg" width="100%" alt="06 / Sinal">
 
 <img src="https://streak-stats.demolab.com?user=KevsCosta&locale=pt_BR&border_radius=0&background=05080C&border=173039&stroke=173039&ring=2CC5D8&fire=2CC5D8&currStreakNum=E6EDF3&sideNums=E6EDF3&currStreakLabel=2CC5D8&sideLabels=A9B6BF&dates=5F707B" width="100%" alt="Sequência de contribuições do KevsCosta">
