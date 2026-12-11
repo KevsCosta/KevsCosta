@@ -8,7 +8,7 @@ para combinar com o tema de quem visita. A Action .github/workflows/perfil.yml r
 isto a cada 6 horas e só faz commit quando algo mudou.
 Fontes embutidas: Space Grotesk e JetBrains Mono (SIL OFL).
 """
-import base64, html, io, json, math, os, re, subprocess, urllib.request
+import base64, hashlib, html, io, json, math, os, re, subprocess, urllib.request
 from pathlib import Path
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -233,6 +233,20 @@ def projetos():
     print(f"README.md: {len(linhas)} projetos{'' if novo != texto else ' (sem mudança)'}")
 
 
+def versionar():
+    """Põe ?v=<hash do arquivo> nos links das imagens: imagem nova, endereço novo, sem cache velho."""
+    readme = ROOT.parent / "README.md"
+    texto = readme.read_text(encoding="utf-8")
+
+    def troca(m):
+        arq = OUT / m.group(1)
+        v = hashlib.sha256(arq.read_bytes()).hexdigest()[:8] if arq.exists() else ""
+        return f"assets/{m.group(1)}?v={v}" if v else m.group(0)
+
+    novo = re.sub(r"assets/([\w.-]+\.svg)(?:\?v=\w+)?", troca, texto)
+    readme.write_text(novo, encoding="utf-8")
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     dados = coletar()
@@ -240,3 +254,4 @@ if __name__ == "__main__":
         header(tema, sufixo)
         atividade(dados, tema, sufixo)
     projetos()
+    versionar()
