@@ -1,4 +1,7 @@
-<img src="assets/header.svg" width="100%" alt="KevsCosta, blue team: sistemas de informação e segurança defensiva, com um gráfico de eventos detectando força bruta">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/header-claro.svg">
+  <img src="assets/header.svg" width="100%" alt="kevscosta: blue team, detecção, sistemas de informação">
+</picture>
 
 Estudante de Sistemas de Informação. Gosto de entender como as coisas funcionam por dentro, e como elas quebram.
 
@@ -11,12 +14,14 @@ Estudante de Sistemas de Informação. Gosto de entender como as coisas funciona
 
 <a href="https://kevscosta.github.io/tocaia/?amostra"><img src="https://raw.githubusercontent.com/KevsCosta/tocaia/main/docs/painel.png" width="100%" alt="Tocaia analisando logs: alertas, incidentes e linha do tempo"></a>
 
-<img src="assets/resumo.svg" width="100%" alt="Resumo: contribuições no último ano, dias ativos, parcela em repositórios privados e gráfico de contribuições por mês">
+<br>
 
-<p>
-  <img src="assets/linguagens.svg" width="49%" alt="Linguagens por volume de código nos repositórios públicos">
-  <img src="assets/horas.svg" width="49%" alt="Commits por hora do dia, horário de Brasília">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/atividade-claro.svg">
+  <img src="assets/atividade.svg" width="100%" alt="Atividade nos últimos 12 meses: contribuições, dias ativos, parcela em repositórios privados, contribuições por mês e linguagens">
+</picture>
+
+<br><br>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KevsCosta/KevsCosta/output/pacman-contribution-graph-dark.svg">
