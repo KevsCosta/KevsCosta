@@ -10,8 +10,6 @@
 - **[anotacoes](https://github.com/KevsCosta/anotacoes)** · O que vou aprendendo sobre detecção e logs
 <!-- projetos:fim -->
 
-<a href="https://kevscosta.github.io/trama/?amostra"><img src="https://raw.githubusercontent.com/KevsCosta/trama/main/docs/painel.png" width="100%" alt="Trama analisando logs: alertas, incidentes e linha do tempo"></a>
-
 <br>
 
 <picture>
