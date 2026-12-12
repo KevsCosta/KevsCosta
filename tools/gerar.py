@@ -15,9 +15,9 @@ from fontTools.ttLib import TTFont
 
 USUARIO = "KevsCosta"
 NOME = "Keven"
-FICHA = [("ÁREA DE ESTUDO", "Segurança defensiva"), ("FOCO", "Detecção e análise de logs"), ("PROJETO PRINCIPAL", "Tocaia")]
+FICHA = [("ÁREA DE ESTUDO", "Segurança defensiva"), ("FOCO", "Detecção e análise de logs"), ("PROJETO PRINCIPAL", "Trama")]
 FORA = {"KevsCosta"}                   # repositórios fora da lista de projetos
-DESTAQUE = ["tocaia"]                  # sempre no topo da lista, nesta ordem
+DESTAQUE = ["trama"]                  # sempre no topo da lista, nesta ordem
 
 TEMAS = {
     "": {"txt": "#e6edf3", "soft": "#9da7b1", "dim": "#6e7781", "line": "#30363d", "acc": "#2cc5d8",

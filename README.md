@@ -1,16 +1,16 @@
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/v/header-claro.199b306a.svg">
-  <img src="assets/v/header.22110600.svg" width="100%" alt="Keven. Área de estudo: segurança defensiva. Foco: detecção e análise de logs. Projeto principal: Tocaia">
+  <img src="assets/v/header.22110600.svg" width="100%" alt="Keven. Área de estudo: segurança defensiva. Foco: detecção e análise de logs. Projeto principal: Trama">
 </picture>
 
 ### projetos
 
 <!-- projetos:inicio -->
-- **[tocaia](https://github.com/KevsCosta/tocaia)** · Mini SIEM no navegador: lê auth.log e access.log, detecta ataques e mapeia no MITRE ATT&CK · [demo](https://kevscosta.github.io/tocaia/?amostra)
+- **[trama](https://github.com/KevsCosta/trama)** · Mini SIEM no navegador: lê auth.log e access.log, detecta ataques, liga os alertas em incidentes e mapeia no MITRE ATT&CK · [demo](https://kevscosta.github.io/trama/?amostra)
 - **[anotacoes](https://github.com/KevsCosta/anotacoes)** · O que vou aprendendo sobre detecção e logs
 <!-- projetos:fim -->
 
-<a href="https://kevscosta.github.io/tocaia/?amostra"><img src="https://raw.githubusercontent.com/KevsCosta/tocaia/main/docs/painel.png" width="100%" alt="Tocaia analisando logs: alertas, incidentes e linha do tempo"></a>
+<a href="https://kevscosta.github.io/trama/?amostra"><img src="https://raw.githubusercontent.com/KevsCosta/trama/main/docs/painel.png" width="100%" alt="Trama analisando logs: alertas, incidentes e linha do tempo"></a>
 
 <br>
 
