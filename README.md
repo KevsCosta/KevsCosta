@@ -13,8 +13,8 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.d0993ddc.svg">
-  <img src="assets/v/atividade.3b0e1eb4.svg" width="100%" alt="Atividade nos últimos 12 meses: contribuições, dias ativos, parcela em repositórios privados, contribuições por mês e linguagens">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.f2e360a7.svg">
+  <img src="assets/v/atividade.e2a3aa30.svg" width="100%" alt="Atividade nos últimos 12 meses: contribuições, dias ativos, parcela em repositórios privados, contribuições por mês e linguagens">
 </picture>
 
 <br><br>
