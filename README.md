@@ -1,20 +1,20 @@
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/header-claro.e0d30c7f.svg">
-  <img src="assets/v/header.2e83e03c.svg" width="100%" alt="Keven. Área de estudo: segurança defensiva. Foco: detecção e análise de logs.">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/header-claro.23ce3668.svg">
+  <img src="assets/v/header.3d400699.svg" width="100%" alt="Keven">
 </picture>
 
 <br><br>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.cbd500f7.svg">
-  <img src="assets/v/atividade.c01bd058.svg" width="100%" alt="No GitHub: commits, contribuições no último ano, repositórios com contribuição, linguagens e contribuições por mês">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.0073c381.svg">
+  <img src="assets/v/atividade.21cc07b7.svg" width="100%" alt="No GitHub: commits, contribuições no último ano, repositórios com contribuição, linguagens e contribuições por mês">
 </picture>
 
 <br><br>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/linguagens-claro.c3aca5c2.svg">
-  <img src="assets/v/linguagens.94f060c8.svg" width="100%" alt="Linguagens mais usadas, pelos commits em cada repositório">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/linguagens-claro.b2cb38be.svg">
+  <img src="assets/v/linguagens.f1776f0c.svg" width="100%" alt="Linguagens mais usadas, pelos commits em cada repositório">
 </picture>
 
 <br><br>
