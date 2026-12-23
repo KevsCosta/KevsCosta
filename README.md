@@ -4,8 +4,15 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.0f24db4a.svg">
-  <img src="assets/v/atividade.f512f00b.svg" width="100%" alt="Atividade nos últimos 12 meses: contribuições, dias ativos, sequência de dias, parcela em repositórios privados, contribuições por mês, por dia da semana e linguagens">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.6d20d22c.svg">
+  <img src="assets/v/atividade.f5fce20b.svg" width="100%" alt="Atividade nos últimos 12 meses: contribuições, dias ativos, sequência de dias, parcela em repositórios privados, contribuições por mês e por dia da semana">
+</picture>
+
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/linguagens-claro.917051f2.svg">
+  <img src="assets/v/linguagens.83e088d6.svg" width="100%" alt="Top linguagens dos repositórios públicos, em porcentagem do código">
 </picture>
 
 <br><br>

@@ -219,28 +219,28 @@ def atividade(d, t, sufixo):
         partes.append(f'<rect x="{x:.1f}" y="{topo:.1f}" width="{col-18:.1f}" height="{h:.1f}" rx="1.5" fill="{cor}"/>'
                       f'<text class="m" x="{x:.1f}" y="{topo-8:.1f}" font-size="12.5" fill="{t["soft"] if n == maxs else t["dim"]}">{round(n/tot_sem*100)}%</text>'
                       f'<text class="m" x="{x:.1f}" y="{ys0+98}" font-size="13" fill="{t["txt"] if n == maxs else t["dim"]}">{SEMANA[i]}</text>')
+    svg(f"atividade{sufixo}.svg", W, ys0 + 104, "".join(partes))
 
-    # linguagens: uma barra fina e a legenda em linha
-    yl = ys0 + 146
-    partes.append(rotulo(t, "LINGUAGENS", yl))
+
+def linguagens(d, t, sufixo):
+    """Top linguagens dos repositórios públicos, pelo tamanho do código em cada uma."""
+    W, lin = 1000, 34
     total = sum(n for _, n in d["linguagens"]) or 1
-    itens = d["linguagens"][:4]
+    itens = d["linguagens"][:5]
     resto = total - sum(n for _, n in itens)
     if resto > 0:
         itens.append(("outras", resto))
-    x, gap = 0.0, 3
-    larg = W - gap * (len(itens) - 1)
-    lx = 0.0
+    partes = [rotulo(t, "TOP LINGUAGENS · REPOSITÓRIOS PÚBLICOS", 16)]
+    x0, x1 = 170, W - 60
     for i, (lang, n) in enumerate(itens):
-        w = n / total * larg
-        cor = t["langs"][i]
-        partes.append(f'<rect x="{x:.1f}" y="{yl+22}" width="{w:.1f}" height="6" rx="1" fill="{cor}"/>')
-        x += w + gap
-        txt = f"{lang} {n/total*100:.0f}%"
-        partes.append(f'<rect x="{lx:.1f}" y="{yl+46}" width="10" height="10" rx="1" fill="{cor}"/>'
-                      f'<text class="m" x="{lx+16:.1f}" y="{yl+56}" font-size="14" fill="{t["soft"]}">{esc(txt)}</text>')
-        lx += 16 + adv("Mono", txt, 14) + 30
-    svg(f"atividade{sufixo}.svg", W, yl + 66, "".join(partes))
+        y = 58 + i * lin
+        pct = n / total * 100
+        topo = i == 0
+        partes.append(f'<text class="m" x="0" y="{y}" font-size="14" fill="{t["txt"] if topo else t["soft"]}">{esc(lang)}</text>'
+                      f'<rect x="{x0}" y="{y-9}" width="{x1-x0}" height="6" rx="1" fill="{t["line"]}" fill-opacity=".55"/>'
+                      f'<rect x="{x0}" y="{y-9}" width="{max(2, pct / 100 * (x1 - x0)):.1f}" height="6" rx="1" fill="{t["acc"] if topo else t["langs"][3]}"/>'
+                      f'<text class="m" x="{W}" y="{y}" font-size="14" fill="{t["soft"] if topo else t["dim"]}" text-anchor="end">{pct:.0f}%</text>')
+    svg(f"linguagens{sufixo}.svg", W, 58 + (len(itens) - 1) * lin + 10, "".join(partes))
 
 
 def versionar():
@@ -278,4 +278,5 @@ if __name__ == "__main__":
     for sufixo, tema in TEMAS.items():
         header(tema, sufixo)
         atividade(dados, tema, sufixo)
+        linguagens(dados, tema, sufixo)
     versionar()
