@@ -13,8 +13,8 @@
 <br><br>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/linguagens-claro.917051f2.svg">
-  <img src="assets/v/linguagens.83e088d6.svg" width="100%" alt="Top linguagens dos repositórios públicos, em porcentagem do código">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/linguagens-claro.6f048867.svg">
+  <img src="assets/v/linguagens.d3569e03.svg" width="100%" alt="Linguagens mais usadas, pelos commits em cada repositório">
 </picture>
 
 <br><br>

@@ -60,11 +60,16 @@ def coletar():
     user = _api("graphql", {"query": q, "variables": {"u": USUARIO}})["data"]["user"]
     cc = user["contributionsCollection"]
     repos = [n for n in user["repositoriesContributedTo"]["nodes"] if not n["isFork"]]
+    # linguagens mais usadas: cada repositório pesa pelos commits do usuário nele,
+    # repartidos pela proporção de cada linguagem no código do repositório
     linguagens = {}
-    for r in _api(f"users/{USUARIO}/repos?type=owner&per_page=100"):
-        if not r["private"] and not r["fork"]:
-            for lang, n in _api(f"repos/{USUARIO}/{r['name']}/languages").items():
-                linguagens[lang] = linguagens.get(lang, 0) + n
+    for repo in repos:
+        bordas = repo["languages"]["edges"]
+        soma = sum(e["size"] for e in bordas)
+        peso = buscar_commits(f" repo:{repo['nameWithOwner']}") if soma else 0
+        for e in bordas:
+            nome = e["node"]["name"]
+            linguagens[nome] = linguagens.get(nome, 0) + peso * e["size"] / soma
     return {
         "commits": buscar_commits(),
         "total": cc["contributionCalendar"]["totalContributions"],
@@ -153,14 +158,14 @@ def atividade(d, t, sufixo):
 
 
 def linguagens(d, t, sufixo):
-    """Top linguagens dos repositórios públicos, pelo tamanho do código em cada uma."""
+    """Linguagens mais usadas, pelos commits em cada repositório (privados entram só no total)."""
     W, lin = 1000, 34
     total = sum(n for _, n in d["linguagens"]) or 1
     itens = d["linguagens"][:5]
     resto = total - sum(n for _, n in itens)
     if resto > 0:
         itens.append(("outras", resto))
-    partes = [rotulo(t, "TOP LINGUAGENS · REPOSITÓRIOS PÚBLICOS", 16)]
+    partes = [rotulo(t, "LINGUAGENS MAIS USADAS", 16)]
     x0, x1 = 170, W - 60
     for i, (lang, n) in enumerate(itens):
         y = 58 + i * lin
