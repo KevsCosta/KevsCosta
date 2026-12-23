@@ -6,15 +6,8 @@
 <br><br>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.6d20d22c.svg">
-  <img src="assets/v/atividade.f5fce20b.svg" width="100%" alt="Atividade nos últimos 12 meses: contribuições, dias ativos, sequência de dias, parcela em repositórios privados, contribuições por mês e por dia da semana">
-</picture>
-
-<br><br>
-
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/destaques-claro.e3f72120.svg">
-  <img src="assets/v/destaques.f2358424.svg" width="100%" alt="Destaques do ano: melhor dia, mês mais forte, média por dia ativo e semanas com atividade">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.16003c3a.svg">
+  <img src="assets/v/atividade.20a3a0a0.svg" width="100%" alt="No GitHub: commits, contribuições no último ano, repositórios com contribuição e linguagens">
 </picture>
 
 <br><br>
