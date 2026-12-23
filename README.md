@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/header-claro.23ce3668.svg">
-  <img src="assets/v/header.3d400699.svg" width="100%" alt="Keven">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/header-claro.fe65a4d5.svg">
+  <img src="assets/v/header.2cdef147.svg" width="100%" alt="Keven">
 </picture>
 
 <br><br>
