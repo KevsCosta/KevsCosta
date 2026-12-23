@@ -147,8 +147,8 @@ def atividade(d, t, sufixo):
     """Quatro números grandes: commits, contribuições, repositórios e linguagens."""
     W = 1000
     n_langs = sum(1 for _, n in d["linguagens"] if n / (sum(m for _, m in d["linguagens"]) or 1) >= .01)
-    stats = [(str(d["commits"]), "commits"), (str(d["total"]), "contribuições no último ano"),
-             (str(len(d["repos"])), "repositórios com contribuição"), (str(n_langs), "linguagens")]
+    stats = [(str(d["commits"]), "commits"), (str(d["total"]), "contribuições em 1 ano"),
+             (str(len(d["repos"])), "repositórios"), (str(n_langs), "linguagens")]
     partes = [rotulo(t, "NO GITHUB", 16)]
     for i, (v, l) in enumerate(stats):
         x = i * 250

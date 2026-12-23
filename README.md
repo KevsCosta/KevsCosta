@@ -6,8 +6,8 @@
 <br><br>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.16003c3a.svg">
-  <img src="assets/v/atividade.20a3a0a0.svg" width="100%" alt="No GitHub: commits, contribuições no último ano, repositórios com contribuição e linguagens">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.8dc5b073.svg">
+  <img src="assets/v/atividade.a31b8f83.svg" width="100%" alt="No GitHub: commits, contribuições no último ano, repositórios com contribuição e linguagens">
 </picture>
 
 <br><br>
