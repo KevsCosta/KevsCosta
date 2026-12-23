@@ -77,7 +77,14 @@ def coletar():
     semana = [0] * 7
     for dia, n in days:
         semana[datetime.date.fromisoformat(dia).weekday()] += n
+    # destaques: melhor dia, mês mais forte, média nos dias ativos, semanas com atividade
+    melhor = max(days, key=lambda dn: (dn[1], dn[0]))
+    mes_top = max(meses.items(), key=lambda kv: kv[1])
+    ativos = [n for _, n in days if n]
+    semanas = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cc["contributionCalendar"]["weeks"]]
     return {
+        "melhor": melhor, "mes_top": mes_top, "media": sum(ativos) / len(ativos) if ativos else 0,
+        "semanas": (sum(1 for s in semanas if s), len(semanas)),
         "seq": seq, "recorde": maior, "semana": semana,
         "meses": sorted(meses.items())[-12:],
         "total": cc["contributionCalendar"]["totalContributions"],
@@ -222,6 +229,24 @@ def atividade(d, t, sufixo):
     svg(f"atividade{sufixo}.svg", W, ys0 + 104, "".join(partes))
 
 
+def destaques(d, t, sufixo):
+    """Quatro números tirados do calendário de contribuições."""
+    W = 1000
+    dia, n = d["melhor"]
+    mes, nm = d["mes_top"]
+    ativas, total = d["semanas"]
+    stats = [(str(n), f"no melhor dia · {int(dia[8:])} {MESES[int(dia[5:7]) - 1]}"),
+             (MESES[int(mes[5:]) - 1], f"mês mais forte · {nm}"),
+             (f"{d['media']:.1f}".replace(".", ","), "por dia ativo, em média"),
+             (f"{ativas}/{total}", "semanas com atividade")]
+    partes = [rotulo(t, "DESTAQUES", 16)]
+    for i, (v, l) in enumerate(stats):
+        x = i * 250
+        partes.append(f'<text class="n" x="{x-2}" y="84" font-size="44" letter-spacing="-1" fill="{t["txt"]}">{esc(v)}</text>'
+                      f'<text class="m" x="{x}" y="112" font-size="14" fill="{t["dim"]}">{esc(l)}</text>')
+    svg(f"destaques{sufixo}.svg", W, 120, "".join(partes))
+
+
 def linguagens(d, t, sufixo):
     """Top linguagens dos repositórios públicos, pelo tamanho do código em cada uma."""
     W, lin = 1000, 34
@@ -278,5 +303,6 @@ if __name__ == "__main__":
     for sufixo, tema in TEMAS.items():
         header(tema, sufixo)
         atividade(dados, tema, sufixo)
+        destaques(dados, tema, sufixo)
         linguagens(dados, tema, sufixo)
     versionar()

@@ -11,6 +11,13 @@
 <br><br>
 
 <picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/destaques-claro.e3f72120.svg">
+  <img src="assets/v/destaques.f2358424.svg" width="100%" alt="Destaques do ano: melhor dia, mês mais forte, média por dia ativo e semanas com atividade">
+</picture>
+
+<br><br>
+
+<picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/v/linguagens-claro.917051f2.svg">
   <img src="assets/v/linguagens.83e088d6.svg" width="100%" alt="Top linguagens dos repositórios públicos, em porcentagem do código">
 </picture>
