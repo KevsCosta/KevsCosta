@@ -213,11 +213,11 @@ def header(t, sufixo):
 
 
 def atividade(d, t, sufixo):
-    """Quatro números grandes (commits, contribuições, repositórios, linguagens) e a curva por mês."""
+    """Quatro números grandes (commits, contribuições, repositórios, ferramentas) e a curva por mês."""
     W = 1000
-    n_langs = sum(1 for _, n in d["linguagens"] if n / (sum(m for _, m in d["linguagens"]) or 1) >= .01)
+    n_ferr = len([f for f in d["ferramentas"] if f in ICONES][:16])
     stats = [(str(d["commits"]), "commits"), (str(d["total"]), "contribuições em 1 ano"),
-             (str(len(d["repos"])), "repositórios"), (str(n_langs), "linguagens")]
+             (str(len(d["repos"])), "repositórios"), (str(n_ferr), "ferramentas")]
     partes = [rotulo(t, "NO GITHUB", 16)]
     for i, (v, l) in enumerate(stats):
         x = i * 250
