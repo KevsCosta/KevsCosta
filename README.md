@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/header-claro.7aee14d9.svg">
-  <img src="assets/v/header.daf000e1.svg" width="100%" alt="Keven. Área de estudo: segurança defensiva. Foco: detecção e análise de logs.">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/header-claro.e0d30c7f.svg">
+  <img src="assets/v/header.2e83e03c.svg" width="100%" alt="Keven. Área de estudo: segurança defensiva. Foco: detecção e análise de logs.">
 </picture>
 
 <br><br>
