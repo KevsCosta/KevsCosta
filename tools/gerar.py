@@ -1,7 +1,7 @@
 """Gera as imagens do perfil (assets/) com dados reais da API do GitHub.
 
     pip install fonttools
-    GITHUB_TOKEN=... python tools/gerar.py      (sem token, usa `gh auth token`)
+    PERFIL_TOKEN=... python tools/gerar.py      (sem token, usa `gh auth token`)
 
 Cada imagem sai em duas versões, escura e clara (-claro.svg), com fundo transparente,
 para combinar com o tema de quem visita. A Action .github/workflows/perfil.yml roda
@@ -35,7 +35,7 @@ _fonts = {k: TTFont(v, recalcTimestamp=False) for k, v in FILES.items()}
 
 # ------------------------------------------------------------------ dados
 def _api(path, body=None):
-    token = os.environ.get("GITHUB_TOKEN") or subprocess.run(
+    token = os.environ.get("PERFIL_TOKEN") or os.environ.get("GITHUB_TOKEN") or subprocess.run(
         ["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
     req = urllib.request.Request(
         f"https://api.github.com/{path}",
@@ -209,9 +209,15 @@ def versionar():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    dados = coletar()
+    # Na Action, o GITHUB_TOKEN só vê o que é público: sem o PERFIL_TOKEN (um token pessoal
+    # guardado nos secrets do repositório) os números cairiam, então esses cards ficam como estão.
+    pessoal = bool(os.environ.get("PERFIL_TOKEN")) or not os.environ.get("GITHUB_ACTIONS")
+    dados = coletar() if pessoal else None
+    if not pessoal:
+        print("sem PERFIL_TOKEN: atividade e linguagens ficam como estão")
     for sufixo, tema in TEMAS.items():
         header(tema, sufixo)
-        atividade(dados, tema, sufixo)
-        linguagens(dados, tema, sufixo)
+        if dados:
+            atividade(dados, tema, sufixo)
+            linguagens(dados, tema, sufixo)
     versionar()

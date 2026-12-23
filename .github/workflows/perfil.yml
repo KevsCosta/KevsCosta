@@ -25,6 +25,7 @@ jobs:
       - run: python tools/gerar.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PERFIL_TOKEN: ${{ secrets.PERFIL_TOKEN }}
       - name: Commit se mudou
         run: |
           git add assets README.md
