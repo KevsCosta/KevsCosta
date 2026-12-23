@@ -1,4 +1,4 @@
-"""Gera as imagens do perfil (assets/) com dados reais da API do GitHub, e a lista de projetos do README.
+"""Gera as imagens do perfil (assets/) com dados reais da API do GitHub.
 
     pip install fonttools
     GITHUB_TOKEN=... python tools/gerar.py      (sem token, usa `gh auth token`)
@@ -16,8 +16,6 @@ from fontTools.ttLib import TTFont
 USUARIO = "KevsCosta"
 NOME = "Keven"
 FICHA = [("ÁREA DE ESTUDO", "Segurança defensiva"), ("FOCO", "Detecção e análise de logs"), ("PROJETO PRINCIPAL", "Trama")]
-FORA = {"KevsCosta"}                   # repositórios fora da lista de projetos
-DESTAQUE = ["trama"]                  # sempre no topo da lista, nesta ordem
 
 TEMAS = {
     "": {"txt": "#e6edf3", "soft": "#9da7b1", "dim": "#6e7781", "line": "#30363d", "acc": "#2cc5d8",
@@ -328,19 +326,6 @@ def notas(quantas=3):
     trocar_bloco("notas", linhas)
 
 
-def projetos():
-    """Reescreve a lista de projetos no README, entre os marcadores."""
-    repos = [r for r in _api(f"users/{USUARIO}/repos?type=owner&sort=pushed&per_page=100")
-             if not r["private"] and not r["fork"] and not r["archived"] and r["name"] not in FORA]
-    repos.sort(key=lambda r: DESTAQUE.index(r["name"]) if r["name"] in DESTAQUE else len(DESTAQUE))
-    linhas = []
-    for r in repos:
-        demo = f" · [demo]({r['homepage']})" if r["homepage"] else ""
-        desc = f" · {r['description']}" if r["description"] else ""
-        linhas.append(f"- **[{r['name']}]({r['html_url']})**{desc}{demo}")
-    trocar_bloco("projetos", linhas)
-
-
 def versionar():
     """Copia cada imagem para assets/v/<nome>.<hash>.svg e aponta o README para essa cópia.
 
@@ -378,6 +363,5 @@ if __name__ == "__main__":
         header(tema, sufixo)
         cobertura(tema, sufixo, tecnicas)
         atividade(dados, tema, sufixo)
-    projetos()
     notas()
     versionar()

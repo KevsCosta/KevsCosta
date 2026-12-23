@@ -1,20 +1,11 @@
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/header-claro.2f3abb4b.svg">
-  <img src="assets/v/header.3e55e167.svg" width="100%" alt="Keven. Área de estudo: segurança defensiva. Foco: detecção e análise de logs. Projeto principal: Trama">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/header-claro.aa412146.svg">
+  <img src="assets/v/header.235c2850.svg" width="100%" alt="Keven. Área de estudo: segurança defensiva. Foco: detecção e análise de logs. Projeto principal: Trama">
 </picture>
 
-### projetos
-
-<!-- projetos:inicio -->
-- **[trama](https://github.com/KevsCosta/trama)** · Mini SIEM no navegador: lê auth.log e access.log, detecta ataques, liga os alertas em incidentes e mapeia no MITRE ATT&CK · [demo](https://kevscosta.github.io/trama/?amostra)
-- **[anotacoes](https://github.com/KevsCosta/anotacoes)** · O que vou aprendendo sobre detecção e logs
-<!-- projetos:fim -->
-
-<br>
-
 <a href="https://github.com/KevsCosta/trama"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/cobertura-claro.74f690d7.svg">
-  <img src="assets/v/cobertura.c9bfde4e.svg" width="100%" alt="Cobertura MITRE ATT&CK do Trama: as técnicas que as regras detectam, organizadas pelas 14 táticas da matriz Enterprise">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/cobertura-claro.74a4877b.svg">
+  <img src="assets/v/cobertura.99b56138.svg" width="100%" alt="Cobertura MITRE ATT&CK do Trama: as técnicas que as regras detectam, organizadas pelas 14 táticas da matriz Enterprise">
 </picture></a>
 
 ### anotações recentes
@@ -28,8 +19,8 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.9d1e614b.svg">
-  <img src="assets/v/atividade.4ce47b3d.svg" width="100%" alt="Atividade nos últimos 12 meses: contribuições, dias ativos, sequência de dias, parcela em repositórios privados, contribuições por mês, por dia da semana e linguagens">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.0f24db4a.svg">
+  <img src="assets/v/atividade.f512f00b.svg" width="100%" alt="Atividade nos últimos 12 meses: contribuições, dias ativos, sequência de dias, parcela em repositórios privados, contribuições por mês, por dia da semana e linguagens">
 </picture>
 
 <br><br>
