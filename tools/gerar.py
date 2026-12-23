@@ -25,7 +25,6 @@ TEMAS = {
 }
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 SEMANA = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
-NOTAS = "anotacoes"                    # de onde saem as anotações recentes
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parent / "assets"
@@ -47,11 +46,6 @@ def _api(path, body=None):
     )
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
-
-
-def arquivo(repo, caminho):
-    """Texto de um arquivo de outro repositório público do usuário."""
-    return base64.b64decode(_api(f"repos/{USUARIO}/{repo}/contents/{caminho}")["content"]).decode("utf-8")
 
 
 def coletar():
@@ -249,36 +243,6 @@ def atividade(d, t, sufixo):
     svg(f"atividade{sufixo}.svg", W, yl + 66, "".join(partes))
 
 
-def trocar_bloco(nome, linhas):
-    inicio, fim = f"<!-- {nome}:inicio -->", f"<!-- {nome}:fim -->"
-    readme = ROOT.parent / "README.md"
-    texto = readme.read_text(encoding="utf-8")
-    a, b = texto.index(inicio), texto.index(fim) + len(fim)
-    novo = texto[:a] + inicio + "\n" + "\n".join(linhas) + "\n" + fim + texto[b:]
-    readme.write_text(novo, encoding="utf-8")
-    print(f"README.md: {nome}, {len(linhas)} linhas{'' if novo != texto else ' (sem mudança)'}")
-
-
-def notas(quantas=3):
-    """As anotações mais recentes do repositório de notas, pela data em que cada uma foi criada."""
-    arvore = _api(f"repos/{USUARIO}/{NOTAS}/git/trees/HEAD?recursive=1")["tree"]
-    lista = []
-    for item in arvore:
-        caminho = item["path"]
-        if item["type"] != "blob" or not caminho.endswith(".md") or "/" not in caminho:
-            continue
-        # data de criação: o commit mais antigo que mexeu no arquivo
-        commits = _api(f"repos/{USUARIO}/{NOTAS}/commits?path={caminho}&per_page=100")
-        quando = commits[-1]["commit"]["author"]["date"][:10]
-        texto = arquivo(NOTAS, caminho)
-        titulo = next((l[2:].strip() for l in texto.splitlines() if l.startswith("# ")), Path(caminho).stem)
-        lista.append((quando, titulo, caminho))
-    lista.sort(reverse=True)
-    linhas = [f"- [{titulo}](https://github.com/{USUARIO}/{NOTAS}/blob/HEAD/{caminho}) · `{q[8:10]}/{q[5:7]}/{q[:4]}`"
-              for q, titulo, caminho in lista[:quantas]]
-    trocar_bloco("notas", linhas)
-
-
 def versionar():
     """Copia cada imagem para assets/v/<nome>.<hash>.svg e aponta o README para essa cópia.
 
@@ -314,5 +278,4 @@ if __name__ == "__main__":
     for sufixo, tema in TEMAS.items():
         header(tema, sufixo)
         atividade(dados, tema, sufixo)
-    notas()
     versionar()
