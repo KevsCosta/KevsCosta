@@ -3,6 +3,8 @@
   <img src="assets/v/header.daf000e1.svg" width="100%" alt="Keven. Área de estudo: segurança defensiva. Foco: detecção e análise de logs.">
 </picture>
 
+<br><br>
+
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.6d20d22c.svg">
   <img src="assets/v/atividade.f5fce20b.svg" width="100%" alt="Atividade nos últimos 12 meses: contribuições, dias ativos, sequência de dias, parcela em repositórios privados, contribuições por mês e por dia da semana">
