@@ -13,8 +13,15 @@
 <br><br>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/linguagens-claro.6f048867.svg">
-  <img src="assets/v/linguagens.d3569e03.svg" width="100%" alt="Linguagens mais usadas, pelos commits em cada repositório">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/linguagens-claro.baa83588.svg">
+  <img src="assets/v/linguagens.f2282034.svg" width="100%" alt="Linguagens mais usadas, pelos commits em cada repositório">
+</picture>
+
+<br><br>
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/ferramentas-claro.e2682316.svg">
+  <img src="assets/v/ferramentas.e63ea907.svg" width="100%" alt="Ferramentas usadas nos repositórios em que contribuo">
 </picture>
 
 <br><br>

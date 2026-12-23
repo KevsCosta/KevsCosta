@@ -6,7 +6,7 @@
 Cada imagem sai em duas versões, escura e clara (-claro.svg), com fundo transparente,
 para combinar com o tema de quem visita. A Action .github/workflows/perfil.yml roda
 isto a cada 6 horas e só faz commit quando algo mudou.
-Fontes embutidas: Space Grotesk e JetBrains Mono (SIL OFL).
+Fontes embutidas: Space Grotesk, JetBrains Mono e IBM Plex (SIL OFL). Ícones das linguagens: Simple Icons (CC0).
 """
 import base64, hashlib, html, io, json, os, re, subprocess, urllib.parse, urllib.request
 from pathlib import Path
@@ -25,6 +25,8 @@ TEMAS = {
 }
 
 ROOT = Path(__file__).resolve().parent
+ICONES = json.loads((ROOT / "icones.json").read_text(encoding="utf-8"))
+COR_ICONE = os.environ.get("COR_ICONE", "tema")   # "tema": ciano e cinza do perfil; "marca": a cor de cada linguagem
 OUT = ROOT.parent / "assets"
 FILES = {"Head": ROOT / "fonts/SpaceGrotesk-Bold.ttf", "Num": ROOT / "fonts/SpaceGrotesk-Medium.ttf",
          "Mono": ROOT / "fonts/JetBrainsMono-Regular.ttf",
@@ -51,12 +53,53 @@ def buscar_commits(filtro=""):
     return _api(f"search/commits?q={q}&per_page=1")["total_count"]
 
 
+# dependência (npm ou Python) -> ferramenta mostrada no perfil
+DEPENDENCIAS = {"react": "React", "vite": "Vite", "tailwindcss": "Tailwind CSS", "vitest": "Vitest",
+                "fastapi": "FastAPI", "pydantic": "Pydantic", "sqlalchemy": "SQLAlchemy", "pytest": "Pytest",
+                "redis": "Redis", "ioredis": "Redis", "pg": "PostgreSQL", "psycopg": "PostgreSQL",
+                "psycopg2": "PostgreSQL", "psycopg2-binary": "PostgreSQL", "asyncpg": "PostgreSQL", "langchain": "LangChain"}
+
+
+def ferramentas_do_repo(repo):
+    """Ferramentas que um repositório usa, lidas dos arquivos dele (nunca sai daqui o nome do repositório)."""
+    achou = {"Git"}
+    if repo["docker"] or repo["compose"]:
+        achou.add("Docker")
+    if repo["workflows"]:
+        achou.add("GitHub Actions")
+    if any(e["name"].startswith("nginx") for e in (repo["raiz"] or {}).get("entries", [])):
+        achou.add("Nginx")
+    if any(e["node"]["name"] == "PLpgSQL" for e in repo["languages"]["edges"]):
+        achou.add("PostgreSQL")
+    deps = set()
+    if repo["pacote"]:
+        achou.add("Node.js")
+        try:
+            p = json.loads(repo["pacote"]["text"])
+            deps |= set(p.get("dependencies", {})) | set(p.get("devDependencies", {}))
+        except ValueError:
+            pass
+    texto = ((repo["requisitos"] or {}).get("text", "") + "\n" + (repo["pyproject"] or {}).get("text", "")).lower()
+    deps |= set(re.findall(r'^\s*"?([a-z0-9_.\-]+)', texto, re.M))
+    for dep in deps:
+        nome = DEPENDENCIAS.get(dep) or ("LangChain" if dep.startswith("langchain") else None)
+        if nome:
+            achou.add(nome)
+    return achou
+
+
 def coletar():
     """Números que só acumulam. Com um token pessoal entram os repositórios privados (só os totais, nunca os nomes)."""
     q = """query($u:String!){ user(login:$u){
           contributionsCollection{ restrictedContributionsCount contributionCalendar{ totalContributions } }
           repositoriesContributedTo(first:100, includeUserRepositories:true, contributionTypes:[COMMIT, PULL_REQUEST, REPOSITORY]){
-            nodes{ nameWithOwner isFork languages(first:10){ edges{ size node{ name } } } } } } }"""
+            nodes{ nameWithOwner isFork languages(first:10){ edges{ size node{ name } } }
+              docker: object(expression:"HEAD:Dockerfile"){ id } compose: object(expression:"HEAD:docker-compose.yml"){ id }
+              workflows: object(expression:"HEAD:.github/workflows"){ id }
+              pacote: object(expression:"HEAD:package.json"){ ... on Blob{ text } }
+              requisitos: object(expression:"HEAD:requirements.txt"){ ... on Blob{ text } }
+              pyproject: object(expression:"HEAD:pyproject.toml"){ ... on Blob{ text } }
+              raiz: object(expression:"HEAD:"){ ... on Tree{ entries{ name } } } } } } }"""
     user = _api("graphql", {"query": q, "variables": {"u": USUARIO}})["data"]["user"]
     cc = user["contributionsCollection"]
     repos = [n for n in user["repositoriesContributedTo"]["nodes"] if not n["isFork"]]
@@ -70,7 +113,12 @@ def coletar():
         for e in bordas:
             nome = e["node"]["name"]
             linguagens[nome] = linguagens.get(nome, 0) + peso * e["size"] / soma
+    ferramentas = {}
+    for repo in repos:
+        for f in ferramentas_do_repo(repo):
+            ferramentas[f] = ferramentas.get(f, 0) + 1
     return {
+        "ferramentas": sorted(ferramentas, key=lambda f: (-ferramentas[f], f.lower())),
         "commits": buscar_commits(),
         "total": cc["contributionCalendar"]["totalContributions"],
         "private": cc["restrictedContributionsCount"],
@@ -171,11 +219,33 @@ def linguagens(d, t, sufixo):
         y = 58 + i * lin
         pct = n / total * 100
         topo = i == 0
-        partes.append(f'<text class="m" x="0" y="{y}" font-size="14" fill="{t["txt"] if topo else t["soft"]}">{esc(lang)}</text>'
+        partes.append(icone(lang, 0, y - 13, 16, t["acc"] if topo else t["soft"]))
+        partes.append(f'<text class="m" x="26" y="{y}" font-size="14" fill="{t["txt"] if topo else t["soft"]}">{esc(lang)}</text>'
                       f'<rect x="{x0}" y="{y-9}" width="{x1-x0}" height="6" rx="1" fill="{t["line"]}" fill-opacity=".55"/>'
                       f'<rect x="{x0}" y="{y-9}" width="{max(2, pct / 100 * (x1 - x0)):.1f}" height="6" rx="1" fill="{t["acc"] if topo else t["langs"][3]}"/>'
                       f'<text class="m" x="{W}" y="{y}" font-size="14" fill="{t["soft"] if topo else t["dim"]}" text-anchor="end">{pct:.0f}%</text>')
     svg(f"linguagens{sufixo}.svg", W, 58 + (len(itens) - 1) * lin + 10, "".join(partes))
+
+
+def icone(nome, x, y, tam, cor_tema):
+    """Ícone da marca (Simple Icons) num quadrado de tam px com canto em (x, y)."""
+    item = ICONES.get(nome)
+    if not item:
+        return ""
+    cor = item["cor"] if COR_ICONE == "marca" else cor_tema
+    return f'<path transform="translate({x:.1f} {y:.1f}) scale({tam / 24:.4f})" d="{item["d"]}" fill="{cor}"/>'
+
+
+def ferramentas(d, t, sufixo):
+    """Ferramentas achadas nos repositórios em que o usuário contribui, em grade de quatro colunas."""
+    W, lin, cols = 1000, 40, 4
+    itens = [f for f in d["ferramentas"] if f in ICONES][:16]
+    partes = [rotulo(t, "FERRAMENTAS", 16)]
+    for i, nome in enumerate(itens):
+        x, y = (i % cols) * 250, 58 + (i // cols) * lin
+        partes.append(icone(nome, x, y - 15, 20, t["soft"]))
+        partes.append(f'<text class="m" x="{x+32}" y="{y}" font-size="14" fill="{t["soft"]}">{esc(nome)}</text>')
+    svg(f"ferramentas{sufixo}.svg", W, 58 + (max(len(itens), 1) - 1) // cols * lin + 10, "".join(partes))
 
 
 def versionar():
@@ -220,4 +290,5 @@ if __name__ == "__main__":
         if dados:
             atividade(dados, tema, sufixo)
             linguagens(dados, tema, sufixo)
+            ferramentas(dados, tema, sufixo)
     versionar()
