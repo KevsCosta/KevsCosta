@@ -28,8 +28,8 @@
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.a064f70e.svg">
-  <img src="assets/v/atividade.f6f834c0.svg" width="100%" alt="Atividade nos últimos 12 meses: contribuições, dias ativos, sequência de dias, parcela em repositórios privados, contribuições por mês, por dia da semana e linguagens">
+  <source media="(prefers-color-scheme: light)" srcset="assets/v/atividade-claro.9d1e614b.svg">
+  <img src="assets/v/atividade.4ce47b3d.svg" width="100%" alt="Atividade nos últimos 12 meses: contribuições, dias ativos, sequência de dias, parcela em repositórios privados, contribuições por mês, por dia da semana e linguagens">
 </picture>
 
 <br><br>
