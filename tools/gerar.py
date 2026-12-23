@@ -25,14 +25,7 @@ TEMAS = {
 }
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 SEMANA = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
-PROJETO = "trama"                      # de onde sai a cobertura ATT&CK
 NOTAS = "anotacoes"                    # de onde saem as anotações recentes
-# As 14 táticas da matriz Enterprise do MITRE ATT&CK, na ordem da matriz.
-TATICAS = [("TA0043", "Reconhecimento"), ("TA0042", "Desenvolvimento de recursos"), ("TA0001", "Acesso inicial"),
-           ("TA0002", "Execução"), ("TA0003", "Persistência"), ("TA0004", "Escalada de privilégio"),
-           ("TA0005", "Evasão de defesa"), ("TA0006", "Acesso a credenciais"), ("TA0007", "Descoberta"),
-           ("TA0008", "Movimento lateral"), ("TA0009", "Coleta"), ("TA0011", "Comando e controle"),
-           ("TA0010", "Exfiltração"), ("TA0040", "Impacto")]
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parent / "assets"
@@ -256,46 +249,6 @@ def atividade(d, t, sufixo):
     svg(f"atividade{sufixo}.svg", W, yl + 66, "".join(partes))
 
 
-def cobertura(t, sufixo, tecnicas):
-    """Matriz de táticas do ATT&CK com as técnicas que o projeto detecta."""
-    W = 1000
-    por_tatica = {}
-    for tid, tat in tecnicas:
-        por_tatica.setdefault(tat, []).append(tid)
-    cobertas = sum(1 for tid, _ in TATICAS if tid in por_tatica)
-    resumo = f"{len(tecnicas)} técnicas detectadas pelas regras do {PROJETO.capitalize()} · {cobertas} de {len(TATICAS)} táticas"
-    partes = [rotulo(t, "COBERTURA MITRE ATT&CK", 16),
-              f'<text class="m" x="0" y="46" font-size="14" fill="{t["soft"]}">{esc(resumo)}</text>']
-    meia, lin, y0 = 7, 34, 82
-    largura = (W - 30) / 2
-    for i, (tid, nome) in enumerate(TATICAS):
-        x = (i // meia) * (largura + 30)
-        y = y0 + (i % meia) * lin
-        tem = por_tatica.get(tid, [])
-        partes.append(f'<line x1="{x:.1f}" y1="{y+12}" x2="{x+largura:.1f}" y2="{y+12}" stroke="{t["line"]}" stroke-opacity=".6"/>')
-        partes.append(f'<circle cx="{x+4:.1f}" cy="{y-4}" r="3" fill="{t["acc"] if tem else "none"}" stroke="{t["acc"] if tem else t["dim"]}" stroke-opacity="{1 if tem else .6}"/>'
-                      f'<text class="r" x="{x+16:.1f}" y="{y+1}" font-size="14.5" fill="{t["txt"] if tem else t["dim"]}">{esc(nome)}</text>')
-        cx = x + largura
-        for tec in sorted(tem, reverse=True):
-            cw = adv("Code", tec, 12.5) + 16
-            cx -= cw
-            partes.append(f'<rect x="{cx:.1f}" y="{y-13}" width="{cw:.1f}" height="20" rx="10" fill="{t["acc"]}" fill-opacity=".12" stroke="{t["acc"]}" stroke-opacity=".45"/>'
-                          f'<text class="c" x="{cx+8:.1f}" y="{y+1}" font-size="12.5" fill="{t["acc"]}">{esc(tec)}</text>')
-            cx -= 6
-        if not tem:
-            partes.append(f'<text class="c" x="{x+largura:.1f}" y="{y+1}" font-size="12.5" fill="{t["dim"]}" fill-opacity=".7" text-anchor="end">—</text>')
-    svg(f"cobertura{sufixo}.svg", W, y0 + (meia - 1) * lin + 22, "".join(partes))
-
-
-def tecnicas_do_projeto():
-    """Técnicas que as regras do projeto realmente usam, com a tática de cada uma."""
-    mitre = arquivo(PROJETO, "src/mitre.js")
-    regras = arquivo(PROJETO, "src/rules.js")
-    tatica = dict(re.findall(r"'(T\d{4}(?:\.\d{3})?)':\s*\{[^}]*?tactic:\s*'(TA\d{4})'", mitre))
-    usadas = {tid for bloco in re.findall(r"mitre:\s*\[([^\]]*)\]", regras) for tid in re.findall(r"T\d{4}(?:\.\d{3})?", bloco)}
-    return sorted((tid, tatica[tid]) for tid in usadas if tid in tatica)
-
-
 def trocar_bloco(nome, linhas):
     inicio, fim = f"<!-- {nome}:inicio -->", f"<!-- {nome}:fim -->"
     readme = ROOT.parent / "README.md"
@@ -358,10 +311,8 @@ def versionar():
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     dados = coletar()
-    tecnicas = tecnicas_do_projeto()
     for sufixo, tema in TEMAS.items():
         header(tema, sufixo)
-        cobertura(tema, sufixo, tecnicas)
         atividade(dados, tema, sufixo)
     notas()
     versionar()

@@ -3,11 +3,6 @@
   <img src="assets/v/header.235c2850.svg" width="100%" alt="Keven. Área de estudo: segurança defensiva. Foco: detecção e análise de logs. Projeto principal: Trama">
 </picture>
 
-<a href="https://github.com/KevsCosta/trama"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="assets/v/cobertura-claro.74a4877b.svg">
-  <img src="assets/v/cobertura.99b56138.svg" width="100%" alt="Cobertura MITRE ATT&CK do Trama: as técnicas que as regras detectam, organizadas pelas 14 táticas da matriz Enterprise">
-</picture></a>
-
 ### anotações recentes
 
 <!-- notas:inicio -->
